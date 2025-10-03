@@ -1,0 +1,24 @@
+package com.studyxp.model;
+
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import lombok.Data;
+import java.util.List;
+
+@Data
+@Entity
+public class Usuario {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String nome;
+    private String email;
+    private String senha;
+    private int nivel;
+    private int xp;
+
+    @OneToMany(mappedBy = "usuario")
+    @JsonIgnore
+    private List<Tarefa> tarefas;
+}
