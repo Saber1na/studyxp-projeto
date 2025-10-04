@@ -1,15 +1,29 @@
-// lib/screens/profile_screen.dart
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:studyxp_app/providers/app_provider.dart';
+import 'package:studyxp_app/models/character_class.dart'; // <-- 1. ADICIONE ESTA IMPORTAÇÃO
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
+  // <-- 2. ADICIONE ESTA FUNÇÃO AUXILIAR AQUI
+  String _getClassName(CharacterClass? characterClass) {
+    switch (characterClass) {
+      case CharacterClass.mago:
+        return 'Mago do Conhecimento';
+      case CharacterClass.guerreiro:
+        return 'Guerreiro da Disciplina';
+      case CharacterClass.bardo:
+        return 'Bardo Social';
+      case CharacterClass.personalizada:
+        return 'Classe Personalizada';
+      default:
+        return 'Classe não definida';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    // Usamos o Consumer para acessar os dados do usuário no AppProvider
     return Consumer<AppProvider>(
       builder: (context, appProvider, child) {
         final usuario = appProvider.usuario;
@@ -32,7 +46,7 @@ class ProfileScreen extends StatelessWidget {
                       Icons.person,
                       size: 70,
                       color: Colors.deepPurple,
-                    ), // Placeholder de avatar
+                    ),
                   ),
                   Positioned(
                     bottom: 0,
@@ -69,12 +83,17 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
+
+              // <-- 3. ADICIONE ESTE WIDGET DE TEXTO AQUI
               Text(
-                'XP: ${usuario?.xp ?? 0}',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(color: Colors.grey[600]),
+                _getClassName(appProvider.selectedClass),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: Colors.deepPurple,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
+
+              // --- FIM DA ADIÇÃO ---
               const SizedBox(height: 24),
 
               // --- Barra de Progresso de XP ---
@@ -90,16 +109,9 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                       LinearProgressIndicator(
-                        value:
-                            (usuario?.xp ?? 0) /
-                            500.0, // Exemplo: 500 XP para o próximo nível
+                        value: (usuario?.xp ?? 0) / 500.0,
                         minHeight: 12,
                         borderRadius: BorderRadius.circular(6),
-                        backgroundColor:
-                            Theme.of(
-                              context,
-                            ).colorScheme.surfaceContainerHighest,
-                        color: Colors.green,
                       ),
                       const SizedBox(height: 8),
                       Text(
@@ -117,35 +129,20 @@ class ProfileScreen extends StatelessWidget {
                 context,
                 icon: Icons.edit_outlined,
                 title: 'Editar Avatar',
-                onTap: () {
-                  // No futuro, navegará para AvatarBuilderScreen no modo de edição
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Em breve: Editar Avatar!')),
-                  );
-                },
+                onTap: () {},
               ),
               _buildProfileOption(
                 context,
                 icon: Icons.settings_outlined,
                 title: 'Configurações',
-                onTap: () {
-                  // Navegar para tela de configurações
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Em breve: Configurações!')),
-                  );
-                },
+                onTap: () {},
               ),
               _buildProfileOption(
                 context,
                 icon: Icons.logout,
                 title: 'Sair da Conta',
                 color: Colors.red.shade400,
-                onTap: () {
-                  // Lógica de logout
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Em breve: Sair da Conta!')),
-                  );
-                },
+                onTap: () {},
               ),
             ],
           ),

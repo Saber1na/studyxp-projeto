@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:studyxp_app/providers/app_provider.dart';
 import 'package:studyxp_app/screens/avatar_builder_screen.dart';
+import 'package:studyxp_app/models/character_class.dart';
 import 'package:studyxp_app/screens/custom_class_screen.dart';
 
 class CharacterCreationScreen extends StatelessWidget {
@@ -61,7 +62,10 @@ class CharacterCreationScreen extends StatelessWidget {
                 imageAsset: 'assets/images/mago.png',
                 title: 'Mago do Conhecimento',
                 description: 'Bônus de XP para leitura e anotações.',
-                onTap: () => _selectClassAndNavigate(context),
+                onTap: () {
+                  appProvider.selectClass(CharacterClass.mago);
+                  _selectClassAndNavigate(context);
+                },
               ),
               const SizedBox(height: 16),
 
@@ -70,7 +74,10 @@ class CharacterCreationScreen extends StatelessWidget {
                 imageAsset: 'assets/images/guerreiro.png',
                 title: 'Guerreiro da Disciplina',
                 description: 'Bônus de XP por consistência.',
-                onTap: () => _selectClassAndNavigate(context),
+                onTap: () {
+                  appProvider.selectClass(CharacterClass.guerreiro);
+                  _selectClassAndNavigate(context);
+                },
               ),
               const SizedBox(height: 16),
 
@@ -79,7 +86,10 @@ class CharacterCreationScreen extends StatelessWidget {
                 imageAsset: 'assets/images/bardo.png',
                 title: 'Bardo Social',
                 description: 'Bônus de XP em missões de grupo.',
-                onTap: () => _selectClassAndNavigate(context),
+                onTap: () {
+                  appProvider.selectClass(CharacterClass.bardo);
+                  _selectClassAndNavigate(context);
+                },
               ),
               const SizedBox(height: 16),
               
@@ -89,6 +99,8 @@ class CharacterCreationScreen extends StatelessWidget {
                 title: 'Classe Personalizada',
                 description: 'Misture e combine características.',
                 onTap: () {
+                  appProvider.selectClass(CharacterClass.personalizada);
+
                   Navigator.push(
                     context,
                     MaterialPageRoute(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../models/character_class.dart';
 import '../models/tarefa.dart';
 import '../models/usuario.dart';
 
@@ -6,11 +7,21 @@ class AppProvider extends ChangeNotifier {
   // --- ESTADO DO TEMA ---
   ThemeMode _themeMode = ThemeMode.system;
   ThemeMode get themeMode => _themeMode;
+  CharacterClass? _selectedClass;
+  CharacterClass? get selectedClass => _selectedClass;
 
   void toggleTheme() {
     _themeMode =
         _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
     notifyListeners();
+  }
+
+  void selectClass(CharacterClass newClass) {
+    _selectedClass = newClass;
+    notifyListeners(); // Avisa a UI que a classe foi selecionada
+    print(
+      'Classe selecionada: $_selectedClass',
+    ); // Para vermos no Debug Console
   }
 
   // --- ESTADO DOS DADOS (MOCKADOS) ---

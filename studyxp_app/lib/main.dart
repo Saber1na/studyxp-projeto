@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:studyxp_app/providers/app_provider.dart';
+import 'package:studyxp_app/screens/login_screen.dart';
 import 'package:studyxp_app/screens/character_creation_screen.dart';
 
 void main() {
@@ -37,7 +38,8 @@ class MyApp extends StatelessWidget {
           ),
           themeMode: appProvider.themeMode,
           debugShowCheckedModeBanner: false,
-          home: const CharacterCreationScreen(),
+          home: const LoginScreen(),
+          // home: const CharacterCreationScreen(),
         );
       },
     );
