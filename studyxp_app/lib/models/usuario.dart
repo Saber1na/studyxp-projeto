@@ -22,4 +22,5 @@ class Usuario {
       xp: json['xp'] ?? 0,
     );
   }
+  
 }
